@@ -1,12 +1,14 @@
 To have RawGit respond to requests for a file with an HTTP redirect to another file or URL, create a file containing a **redirect directive**. Requests for this file will be redirected to the specified URL, which may be either relative or absolute.
 
+**Note:** This feature only applies to files served via `rawgit.com`. For performance reasons, it isn't currently supported for files served via `cdn.rawgit.com`.
+
 ## Usage
 
 ```
 !rawgit-redirect <url> [301|302];
 ```
 
-A redirect directive consists of the UTF-8 text `!rawgit-redirect` followed by a relative or absolute URL and optionally an HTTP response code, separated by spaces and ending with a semicolon. The response code, if specified, may be either `301` (for a permanent redirect) or `302` (for a temporary redirect). If the response code is omitted, it will default to 302. 
+A redirect directive consists of the UTF-8 text `!rawgit-redirect` followed by a relative or absolute URL and optionally an HTTP response code, separated by spaces and ending with a semicolon. The response code, if specified, may be either `301` (for a permanent redirect) or `302` (for a temporary redirect). If the response code is omitted, it will default to `302`. 
 
 The directive must occur at the beginning of the file (disregarding whitespace), and must fit entirely within the first 1,024 bytes of the file.
 
